@@ -1,0 +1,96 @@
+<header class="navbar">
+  <div class="logo">PitchLevel<span>Pro</span> ⚽</div>
+  <span class="subtitle">Kies je training of specifiek stuk</span>
+</header>
+
+<main class="container">
+  <!-- Instellingen paneel -->
+  <section class="setup-card">
+    <h2>1. Stel je voetbaltraining samen</h2>
+
+    <div class="form-group">
+      <label>Welk materiaal heb je bij de hand?</label>
+      <div class="options-grid" id="equipmentOptions">
+        <button type="button" class="option-btn active" data-value="bal">⚽ Alleen een bal</button>
+        <button type="button" class="option-btn" data-value="pionnen">🔶 Bal + Pionnen</button>
+        <button type="button" class="option-btn" data-value="doel">🥅 Bal + Doel</button>
+        <button type="button" class="option-btn" data-value="muur">🧱 Bal + Muur</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Kies je startniveau:</label>
+      <div class="options-grid" id="levelOptions">
+        <button type="button" class="option-btn active" data-value="beginner">🟢 Amateur</button>
+        <button type="button" class="option-btn" data-value="gevorderd">🟡 Selectiespeler</button>
+        <button type="button" class="option-btn" data-value="pro">🔴 Profniveau</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Wat wil je oefenen? (Modus)</label>
+      <div class="options-grid" id="modeOptions">
+        <button type="button" class="option-btn active" data-value="random">🎲 Volledige Training</button>
+        <button type="button" class="option-btn" data-value="step1">🟢 Stap 1: Basis</button>
+        <button type="button" class="option-btn" data-value="step2">🟡 Stap 2: Techniek</button>
+        <button type="button" class="option-btn" data-value="step3">🟠 Stap 3: Wedstrijd</button>
+        <button type="button" class="option-btn" data-value="step4">🔴 Stap 4: Eindbaas</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Met wie train je?</label>
+      <div class="mode-row">
+        <button type="button" class="team-btn active" data-team="solo">👤 Alleen trainen</button>
+        <button type="button" class="team-btn" data-team="friends">👥 Met vrienden</button>
+      </div>
+      
+      <div id="friendsCountBox" class="friends-box hidden">
+        <label for="friendsCount">Met hoeveel vrienden train je? (1 - 15)</label>
+        <input type="number" id="friendsCount" min="1" max="15" value="2">
+      </div>
+    </div>
+
+    <button id="startWorkoutBtn" class="btn-primary">Start de training! ⚽</button>
+  </section>
+
+  <!-- Training scherm -->
+  <section id="workoutSection" class="workout-card hidden">
+    <div class="workout-header">
+      <div>
+        <span id="groupBadge" class="badge">Solo</span>
+        <span id="equipmentBadge" class="badge secondary">Alleen een bal</span>
+      </div>
+      <span id="stepIndicator" class="step-text">Oefening 1 van 4</span>
+    </div>
+
+    <!-- Voortgangsbalk -->
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div class="exercise-box">
+      <span id="difficultyLabel" class="diff-tag">Stap 1 • Opwarmen</span>
+      <h2 id="exerciseName">Oefening</h2>
+      <p id="exerciseReps" class="reps">20 keer</p>
+      <p id="exerciseTip" class="tip">Tip verschijnt hier.</p>
+      <p id="teamRule" class="team-rule"></p>
+      <button id="rerollBtn" class="btn-reroll">🔄 Andere oefening voor deze stap</button>
+    </div>
+
+    <div class="workout-actions">
+      <button id="resetBtn" class="btn-outline">Instellingen</button>
+      <button id="nextExerciseBtn" class="btn-primary">Oefening voltooid ➔</button>
+    </div>
+  </section>
+
+  <!-- Eindscherm -->
+  <section id="finishSection" class="finish-card hidden">
+    <h2>🏆 Training voltooid!</h2>
+    <p id="finishSummary"></p>
+    <div class="finish-buttons">
+      <button id="shuffleAgainBtn" class="btn-primary">Nog een ronde 🎲</button>
+      <button id="restartAllBtn" class="btn-outline">Terug naar instellingen</button>
+    </div>
+  </section>
+</main>
